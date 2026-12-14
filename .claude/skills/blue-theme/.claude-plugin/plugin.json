@@ -1,6 +1,6 @@
 {
   "name": "blue-theme",
-  "version": "0.2.0",
-  "description": "依專案自動套用外觀：紫微星脈相關 repo 用深色宇宙星雲，Blue-Booking 與 Stardust 用淺色海潮；/custom-theme 可改",
+  "version": "0.4.0",
+  "description": "所有 repo 同一個外觀：深色太空（星星、星雲、行星、黑洞），小橘橘站在太空船上；桌面版元素貼在訊息框左右兩側；點背景進出船內辦公室，/custom-theme 可切換或關閉",
   "license": "UNLICENSED"
 }
