@@ -910,6 +910,8 @@ nav.tabbar::after {
 .broadcast .bc-tag { color: var(--accent); letter-spacing: .28em; font-size: .68rem; margin-bottom: 6px; }
 .broadcast .bc-icon { font-size: 3.2rem; line-height: 1; animation: sr-pop .5s cubic-bezier(.2,1.4,.4,1); }
 .broadcast h3 { margin: 10px 0 6px; }
+.broadcast .bc-body { text-align: left; line-height: 1.75; margin-top: 12px; }
+.broadcast .bc-body a { color: var(--accent); font-weight: 600; overflow-wrap: anywhere; }
 .bc-reward {
   margin: 12px auto 4px; display: inline-block; padding: 6px 14px; border-radius: 999px;
   background: var(--accent-soft); border: 1px solid var(--accent); font-size: .84rem; font-weight: 600;

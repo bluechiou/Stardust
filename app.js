@@ -4,7 +4,7 @@
 
 /* 版本號：每次要讓使用者看到新東西時，這裡和 sw.js 的 CACHE 一起往上加。
    設定分頁會顯示這個號碼，回報問題時報這個數字最快能判斷對方在哪一版。 */
-const APP_VERSION = "2026.12.07";
+const APP_VERSION = "2026.12.15";
 
 /* ---------- 小工具 ---------- */
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -937,12 +937,15 @@ const columnById = id => COLUMN.find(c => c.id === id);
 
 /* ---------- 站內通報（新文章／公告） ----------
    本 App 沒有推播伺服器，也不使用背景推播——App 沒開就不會跳出任何系統通知。
-   下次打開 App 時，這裡跳出通報卡片；領過就寫進 settings.broadcasts，不會再跳。 */
+   下次打開 App 時，這裡跳出通報卡片；領過就寫進 settings.broadcasts，不會再跳。
+   bodyKey＝文案在 copy.js（後台可改）；文案裡的 {link} 換成 link 的超連結。
+   2026-12-15 Blue：開 App 的彈窗換成「上架前 Email 登記」，取代 2026-08-06 的推播道歉（舊文案在 git 歷史）。
+   換新的 id，已經按過舊公告「知道了」的人也會再看到一次。 */
+const WAITLIST_URL = "https://indigo.bluechiou.com/stardust";   // 登記頁在 INDIGO（會員帳號在那裡，登記才能串連）
 const BROADCASTS = [
   {
-    id: "2026-08-06-apology-01", date: "2026-08-06", icon: "💙",
-    title: "給正在測試 Stardust 的你",
-    body: "我是Blue，謝謝您持續使用測試版Stardust，這幾天頻繁、重複的推播訊息，是一個我未能即時修復的程式錯誤，如有打擾到您，在此向您道歉；本PWA APP未來不會再有任何推播，建議您先匯出儲存已紀錄的資料，再移除已安裝至手機的星塵夢汐，在正式上線前，網頁版仍舊可繼續使用，也感謝每一位提供意見給新手開發者我本人的你，謝謝 💙。",
+    id: "2026-12-15-waitlist", date: "2026-12-15", icon: "💙",
+    bodyKey: "broadcast.waitlist", link: WAITLIST_URL,
     silent: true,
   },
 ];
@@ -1695,7 +1698,13 @@ function migrateMergedTabs() {
   st.tabsMerged = true;
   store.save();
 }
+/* 水晶訂製入口（Blue 2026-12-15）：stardust.bluechiou.com/crystal 打開就停在水晶分頁，其他分頁與功能完全一樣。
+   同一個網站＝同一份本機資料（收藏架、許願都共用）。這個入口不開魔法書（開場蓋版），水晶分頁就算被收起來也照樣顯示。 */
+const ENTRY_TAB = /^\/crystal\/?$/.test(location.pathname) ? "crystal" : null;
+/* 分享／深連結一律指向 App 本體（不帶 /crystal），好友邀請要經過魔法書才會結算碎片 */
+const appBase = () => location.origin + location.pathname.replace(/(index\.html|crystal\/?)$/, "");
 function tabOn(key) {
+  if (key === ENTRY_TAB) return true;
   const t = NAV_TABS.find(x => x.key === key);
   if (t?.fixed) return true;                       // 首頁／設定永遠顯示
   return !store.data.settings.tabsOff?.[key];
@@ -4350,8 +4359,7 @@ function myReferralCode() {
   return st.refCode;
 }
 function shareUrl() {
-  const base = location.origin + location.pathname.replace(/index\.html$/, "");
-  return `${base}#ref=${myReferralCode()}`;
+  return `${appBase()}#ref=${myReferralCode()}`;
 }
 function openShareForm() {
   const url = shareUrl();
@@ -4880,7 +4888,7 @@ function openSleepManual() {
   });
 }
 function openSleepImportHelp() {
-  const origin = location.origin + location.pathname;
+  const origin = appBase();
   modal(`
     <h3>📲 睡眠自動匯入（設定一次）</h3>
     <p class="muted small"><b>🍎 iPhone＋Apple Watch（全自動）</b>：Watch 睡出來的資料在「健康」App；Sleep Cycle 開啟「Apple 健康」同步也用同一種方式。</p>
@@ -5217,7 +5225,7 @@ function checkBroadcasts() {
   // 已允許通知的人，順手也跳一則系統通知，讓「有收到東西」這件事更明確
   // silent 的通報（例如道歉啟事）刻意不跳系統通知，只在開 App 時用卡片呈現一次
   if (!b.silent && "Notification" in window && Notification.permission === "granted" && !store.data.settings.notified[`bc|${b.id}`]) {
-    try { new Notification(`${b.icon} ${b.title}`, { body: b.body }); } catch { /* 部分瀏覽器只允許 SW 發通知 */ }
+    try { new Notification(`${b.icon} ${b.title || "星塵通報"}`, { body: (b.bodyKey ? C(b.bodyKey) : b.body).replace("{link}", b.link || "") }); } catch { /* 部分瀏覽器只允許 SW 發通知 */ }
     store.data.settings.notified[`bc|${b.id}`] = true;
     store.save();
   }
@@ -5282,6 +5290,24 @@ function showPhasePopup(p) {
   // 點外面關掉時也要把計時器收掉（modal() 預設只會 remove 節點）
   m.addEventListener("click", e => { if (e.target === m) clearTimeout(timer); });
 }
+/* 登記頁跟著 App 現在的深淺色開（背景亮＝白天、暗＝星空）：看 --bg 的亮度，主題、系統外觀怎麼組合都對 */
+function themeParam() {
+  const hex = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+  const m = /^#([0-9a-f]{6})$/i.exec(hex);
+  if (!m) return "";
+  const n = parseInt(m[1], 16), lum = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+  return lum > 0.6 ? "day" : "night";
+}
+/* 通報內文：先 escape，再把 {link} 換成超連結（連結文字＝網址本身）。後台把 {link} 刪掉了就接在最後，不讓連結悄悄消失 */
+function broadcastBodyHtml(b) {
+  const text = b.bodyKey ? C(b.bodyKey) : b.body;
+  if (!b.link) return esc(text);
+  const t = themeParam();
+  const href = b.link + (t ? `?theme=${t}` : "");
+  const a = `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(b.link.replace(/^https?:\/\//, "")).replace(/\//g, "/<wbr>")}</a>`;
+  const html = esc(text);
+  return html.includes("{link}") ? html.replace("{link}", a) : `${html}<br>${a}`;
+}
 function showBroadcast(b) {
   // 純公告（例如道歉啟事）沒有 reward，不套用「領取獎勵」那套話術與雙按鈕
   const hasReward = !!b.reward;
@@ -5289,8 +5315,8 @@ function showBroadcast(b) {
     <div class="broadcast">
       <p class="bc-tag">✦ 星塵通報 ✦</p>
       <div class="bc-icon">${b.icon}</div>
-      <h3>${esc(b.title)}</h3>
-      <p class="muted">${esc(b.body)}</p>
+      ${b.title ? `<h3>${esc(b.title)}</h3>` : ""}
+      <p class="muted bc-body">${broadcastBodyHtml(b)}</p>
       ${hasReward ? `<p class="bc-reward">${esc(b.reward)}</p>` : ""}
       ${b.rewardNote ? `<p class="muted small">${esc(b.rewardNote)}</p>` : ""}
     </div>
@@ -5734,9 +5760,9 @@ addEventListener("appinstalled", () => {
   handleReferralHash();
   handleHashImport();
   window.addEventListener("hashchange", handleHashImport);
-  switchTab("today");
-  // 每次進入 App 都打開個人魔法書；user 若曾按過「跳過」則直接進本文
-  if (!store.data.settings.skipBook) setTimeout(() => openBookLanding(), 60);
+  switchTab(ENTRY_TAB || "today");
+  // 每次進入 App 都打開個人魔法書；user 若曾按過「跳過」則直接進本文；水晶訂製入口（/crystal）不開
+  if (!store.data.settings.skipBook && !ENTRY_TAB) setTimeout(() => openBookLanding(), 60);
   syncHeaderHeight();
   addEventListener("resize", syncHeaderHeight);
   checkEventNotifications();

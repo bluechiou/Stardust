@@ -76,6 +76,10 @@ const COPY_GROUPS = [
         "願意記錄自己內在輪廓，就是一種很深層的自我照顧。",
       ] },
   ] },
+  { id: "broadcast", title: "開 App 的通報視窗", items: [
+    { key: "broadcast.waitlist", label: "上架前 Email 登記（{link}＝登記頁連結）", type: "area",
+      def: "海螺～我是Blue，謝謝您持續使用測試版星塵夢汐，待APP正式上架後，為了向您表達謝意，我想送你免付費訂閱的辣妹特權，所以需要您至{link}填寫 Email，這樣才能先幫準備辣妹特權入場券；也要再提醒您一次，固定時間要匯出儲存已紀錄的資料，如果要解除安裝，也要記得先備份再刪掉；感謝每一位提供意見給新手開發者辣妹我本人的妳，謝謝 💙" },
+  ] },
   { id: "tabs", title: "底部分頁名稱", items: [
     { key: "tab.today", label: "首頁", type: "text", def: "首頁" },
     { key: "tab.dream", label: "夢境", type: "text", def: "夢境" },
