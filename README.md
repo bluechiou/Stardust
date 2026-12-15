@@ -57,6 +57,13 @@ icons/                App 圖示
 詳細頁會出現切換鈕、插圖換色、說明跟著換，搜尋也搜得到品種名。
 市場俗稱（紅銅鈦、黑銀鈦、四季幽靈…）沒有統一標準：礦物成因只寫查得到來源的說法，查不到的標「待確認」。
 
+## 水晶訂製入口 `/crystal`（2026-12-15）
+
+`stardust.bluechiou.com/crystal` 打開就停在水晶分頁，給水晶訂製的客人用；其他分頁與功能完全一樣。
+同一個網站＝同一份本機資料（收藏架、許願共用）。這個入口不開魔法書（開場蓋版）；使用者把水晶分頁收起來了，從這裡進來照樣顯示。
+程式：`vercel.json` 的 rewrite（`/crystal`、`/crystal/` → `index.html`）、`index.html` 開頭把 `/crystal/` 導回 `/crystal`（相對路徑才不會壞）、`app.js` 的 `ENTRY_TAB`。
+分享／好友邀請／睡眠深連結一律用 App 本體網址（`appBase()`，不帶 `/crystal`）。從這裡「加到主畫面」打開的是 App 首頁（`manifest.webmanifest` 的 `start_url`）。
+
 ## 宇宙分頁的子分頁
 
 「宇宙」分頁分成 `天象｜專欄｜新聞｜知識` 四個子分頁（`COSMOS_SUBS`），
@@ -130,6 +137,7 @@ commit（2026-07-28 就這樣把已上線的專欄整個滾掉，表現出來是
 時被瀏覽器排程喚醒跳系統通知），因為沒有已讀去重（判斷式在 Service Worker context 讀不到
 `localStorage` 裡的 `settings.broadcasts`），同一則通報會在背景重複跳出，已整支移除。
 現在唯一的送達路徑是：下次打開 App 時跳出通報卡片，含全部 iOS 與 Android。
+通報在 `app.js` 的 `BROADCASTS`（每則一個 `id`，每人只跳一次）；文字可放後台文案（`bodyKey`），`{link}` 換成連結。2026-12-15 那則＝上架前 Email 登記（`broadcast.waitlist`，連到 `indigo.bluechiou.com/stardust`，帶 `?theme=day|night`）。
 `app.js` 啟動時會主動 `periodicSync.unregister("astro-check")`，撤銷舊版留在使用者裝置上
 的背景排程。
 

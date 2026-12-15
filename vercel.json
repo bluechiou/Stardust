@@ -3,7 +3,9 @@
     "api/ai-chat.js": { "maxDuration": 60 }
   },
   "rewrites": [
-    { "source": "/admin", "destination": "/admin.html" }
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/crystal", "destination": "/index.html" },
+    { "source": "/crystal/", "destination": "/index.html" }
   ],
   "headers": [
     {
