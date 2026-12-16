@@ -934,15 +934,40 @@ nav.tabbar::after {
   padding: 12px 14px; margin: 12px 0; font-size: .88rem;
 }
 .disclaimer { font-size: .72rem; color: var(--ink-3); text-align: center; margin: 18px 8px 6px; }
-.app-footer {
+.app-footer { padding: 18px 12px 24px; margin-top: 6px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+/* 頁尾三欄：左右同為 48px 圓角方塊（視覺重量相等），中間按鈕吃掉剩餘寬度、最大 300px，整條置中 */
+.foot-bar {
   display: flex; align-items: center; justify-content: center; gap: 10px;
-  font-size: .72rem; color: var(--ink-3); letter-spacing: .08em; padding: 14px 8px 20px; margin-top: 6px;
+  width: 100%; max-width: 420px; padding: 10px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 38%, var(--line));
+  border-radius: 22px; box-shadow: 0 6px 22px rgba(0,0,0,.28);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
 }
-.app-footer .ig-link {
-  display: inline-flex; color: var(--ink-3); line-height: 0;
-  padding: 4px; border-radius: 8px; transition: color .2s ease;
+.foot-ico {
+  flex: 0 0 48px; width: 48px; height: 48px; border-radius: 13px; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line));
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  color: var(--ink-2); transition: transform .15s ease, border-color .2s ease, color .2s ease;
 }
-.app-footer .ig-link:hover, .app-footer .ig-link:focus-visible { color: var(--accent); }
+.foot-ico img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.foot-ig:hover, .foot-ig:focus-visible { color: var(--gold); border-color: var(--gold); }
+.foot-ico:active, .foot-cta:active { transform: scale(.96); }
+.foot-cta {
+  flex: 1 1 auto; min-width: 0; max-width: 300px; height: 48px; border-radius: 13px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  text-decoration: none; text-align: center; color: var(--accent-ink);
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.15) inset, 0 4px 14px color-mix(in srgb, var(--accent) 40%, transparent);
+  transition: transform .15s ease, filter .2s ease;
+}
+.foot-cta:hover, .foot-cta:focus-visible { filter: brightness(1.12); }
+.foot-cta b { font-size: 1.02rem; letter-spacing: .22em; padding-left: .22em; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+.foot-cta small { font-size: .62rem; letter-spacing: .1em; opacity: .85; line-height: 1; white-space: nowrap; }
+.foot-ico:focus-visible, .foot-cta:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.foot-copy { margin: 0; font-size: .66rem; letter-spacing: .1em; color: var(--ink-3); }
 /* 問候卡 */
 .greet-card {
   background: linear-gradient(120deg, var(--accent-soft), var(--surface));
