@@ -5,7 +5,11 @@
   "rewrites": [
     { "source": "/admin", "destination": "/admin.html" },
     { "source": "/crystal", "destination": "/index.html" },
-    { "source": "/crystal/", "destination": "/index.html" }
+    { "source": "/crystal/", "destination": "/index.html" },
+    { "source": "/cosmos", "destination": "/index.html" },
+    { "source": "/cosmos/", "destination": "/index.html" },
+    { "source": "/column", "destination": "/index.html" },
+    { "source": "/column/", "destination": "/index.html" }
   ],
   "headers": [
     {

@@ -4,7 +4,7 @@
 
 /* 版本號：每次要讓使用者看到新東西時，這裡和 sw.js 的 CACHE 一起往上加。
    設定分頁會顯示這個號碼，回報問題時報這個數字最快能判斷對方在哪一版。 */
-const APP_VERSION = "2026.12.15";
+const APP_VERSION = "2026.12.16";
 
 /* ---------- 小工具 ---------- */
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -1700,9 +1700,17 @@ function migrateMergedTabs() {
 }
 /* 水晶訂製入口（Blue 2026-12-15）：stardust.bluechiou.com/crystal 打開就停在水晶分頁，其他分頁與功能完全一樣。
    同一個網站＝同一份本機資料（收藏架、許願都共用）。這個入口不開魔法書（開場蓋版），水晶分頁就算被收起來也照樣顯示。 */
-const ENTRY_TAB = /^\/crystal\/?$/.test(location.pathname) ? "crystal" : null;
+/* 宇宙入口（Blue 2026-12-16）：/cosmos 進宇宙分頁、/column 直接進宇宙的「專欄」子分頁（Blue 的原創專欄可直接分享網址）。
+   同樣不開魔法書，分頁被收起來也照樣顯示；子分頁會記在 settings.cosmosSub，跟使用者自己點選的行為一致。 */
+const ENTRY_PATHS = {
+  crystal: { tab: "crystal" },
+  cosmos:  { tab: "cosmos" },
+  column:  { tab: "cosmos", sub: "column" },
+};
+const ENTRY = ENTRY_PATHS[(location.pathname.match(/^\/(crystal|cosmos|column)\/?$/) || [])[1]] || null;
+const ENTRY_TAB = ENTRY ? ENTRY.tab : null;
 /* 分享／深連結一律指向 App 本體（不帶 /crystal），好友邀請要經過魔法書才會結算碎片 */
-const appBase = () => location.origin + location.pathname.replace(/(index\.html|crystal\/?)$/, "");
+const appBase = () => location.origin + location.pathname.replace(/(index\.html|crystal\/?|cosmos\/?|column\/?)$/, "");
 function tabOn(key) {
   if (key === ENTRY_TAB) return true;
   const t = NAV_TABS.find(x => x.key === key);
@@ -5760,8 +5768,9 @@ addEventListener("appinstalled", () => {
   handleReferralHash();
   handleHashImport();
   window.addEventListener("hashchange", handleHashImport);
+  if (ENTRY?.sub) { store.data.settings.cosmosSub = ENTRY.sub; store.save(); }
   switchTab(ENTRY_TAB || "today");
-  // 每次進入 App 都打開個人魔法書；user 若曾按過「跳過」則直接進本文；水晶訂製入口（/crystal）不開
+  // 每次進入 App 都打開個人魔法書；user 若曾按過「跳過」則直接進本文；入口網址（/crystal、/cosmos、/column）不開
   if (!store.data.settings.skipBook && !ENTRY_TAB) setTimeout(() => openBookLanding(), 60);
   syncHeaderHeight();
   addEventListener("resize", syncHeaderHeight);
