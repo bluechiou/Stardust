@@ -64,6 +64,10 @@ icons/                App 圖示
 程式：`vercel.json` 的 rewrite（`/crystal`、`/crystal/` → `index.html`）、`index.html` 開頭把 `/crystal/` 導回 `/crystal`（相對路徑才不會壞）、`app.js` 的 `ENTRY_TAB`。
 分享／好友邀請／睡眠深連結一律用 App 本體網址（`appBase()`，不帶 `/crystal`）。從這裡「加到主畫面」打開的是 App 首頁（`manifest.webmanifest` 的 `start_url`）。
 
+## 宇宙入口 `/cosmos`、`/column`（2026-12-16）
+
+`stardust.bluechiou.com/cosmos` 打開就停在宇宙分頁；`/column` 直接進宇宙的「專欄」子分頁（Blue 的原創專欄，可直接分享）。機制同 `/crystal`：`vercel.json` rewrite、`index.html` 去掉結尾斜線、`app.js` 的 `ENTRY_PATHS`。不開魔法書；分頁被收起來也照樣顯示。進 `/column` 會把 `settings.cosmosSub` 設為 `column`（與使用者自己點子分頁一樣會被記住）。路徑必須是單一段（不能 `/cosmos/column`），否則相對路徑的資源會壞。
+
 ## 宇宙分頁的子分頁
 
 「宇宙」分頁分成 `天象｜專欄｜新聞｜知識` 四個子分頁（`COSMOS_SUBS`），
