@@ -2,12 +2,12 @@
 /* 版本號要和 app.js 的 APP_VERSION 一起往上加。
    改了這個字串，瀏覽器就會判定 sw.js 有變、安裝新的 SW，
    前端的 controllerchange 才會跳出「有新版本」橫幅。 */
-const CACHE = "dreamtide-v34-2026.12.16.1";
+const CACHE = "dreamtide-v35-2026.12.16.2";
 /* 核心殼層：一定要進快取才算安裝成功 */
 const CORE = ["./", "index.html", "style.css", "copy.js", "ambient.js", "app.js", "crystal-data.js", "crystals.js", "cloud.js", "account.js", "manifest.webmanifest"];
 /* 加分資產：抓不到也不該讓整個 SW 安裝失敗（失敗 → 沒有 SW → PWA 就不能安裝了）。
    祭壇背景（assets/altar/*.webp）刻意不預快取——30 張一次抓太重，交給 fetch 事件用到才存。 */
-const EXTRA = ["assets/altar.jpg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/indigo-192.png"];
+const EXTRA = ["assets/altar.jpg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/indigo-192.png", "fonts/zev-hei-brand.woff2"];
 
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
