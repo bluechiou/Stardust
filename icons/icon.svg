@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#05030f" flood-opacity=".55"/></filter>
+    <filter id="sh2" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#05030f" flood-opacity=".5"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="7" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0"/>
+    </filter>
+    <mask id="crescent"><rect width="512" height="512" fill="#fff"/><circle cx="318" cy="214" r="112" fill="#000"/></mask>
+    <mask id="crescent2"><rect width="512" height="512" fill="#fff"/><circle cx="330" cy="206" r="112" fill="#000"/></mask>
+    <polygon id="star" points="0,-11 3.2,-3.2 11,0 3.2,3.2 0,11 -3.2,3.2 -11,0 -3.2,-3.2"/>
+  </defs>
+  <rect width="512" height="512" fill="#1b1740"/>
+  <!-- 紙層：背景星雲圈 -->
+  <circle cx="256" cy="232" r="196" fill="#241f55" filter="url(#sh2)"/>
+  <circle cx="256" cy="232" r="164" fill="#2d2766" filter="url(#sh2)"/>
+  <!-- 新月：金紙＋米白紙（摺紙疊層） -->
+  <g filter="url(#sh)"><circle cx="236" cy="236" r="122" fill="#b8954f" mask="url(#crescent)"/></g>
+  <g filter="url(#sh2)"><circle cx="240" cy="234" r="112" fill="#e9d9b0" mask="url(#crescent2)"/></g>
+  <!-- 紙星 -->
+  <g fill="#efe6d2" filter="url(#sh2)">
+    <use href="#star" transform="translate(372 132) scale(1.15)"/>
+    <use href="#star" transform="translate(128 126) scale(.8)"/>
+    <use href="#star" transform="translate(392 262) scale(.7)"/>
+    <use href="#star" transform="translate(92 292) scale(.6)"/>
+  </g>
+  <!-- 紙浪三層 -->
+  <path d="M0 372 C90 340 170 396 256 366 C340 338 420 384 512 356 V512 H0Z" fill="#4a3d9a" filter="url(#sh)"/>
+  <path d="M0 410 C80 384 170 430 256 404 C350 376 430 422 512 396 V512 H0Z" fill="#6454c0" filter="url(#sh)"/>
+  <path d="M0 450 C100 428 170 466 262 444 C350 424 430 462 512 440 V512 H0Z" fill="#2f2670" filter="url(#sh)"/>
+  <rect width="512" height="512" filter="url(#grain)"/>
+</svg>
