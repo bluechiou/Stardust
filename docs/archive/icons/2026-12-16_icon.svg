@@ -1,3 +1,4 @@
+<!-- 封存 2026-12-28｜Blue 改選「B 星塵」圖示｜被 docs/icon-options/b.py 取代 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
     <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#05030f" flood-opacity=".55"/></filter>

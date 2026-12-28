@@ -4,7 +4,7 @@
 
 /* 版本號：每次要讓使用者看到新東西時，這裡和 sw.js 的 CACHE 一起往上加。
    設定分頁會顯示這個號碼，回報問題時報這個數字最快能判斷對方在哪一版。 */
-const APP_VERSION = "2026.12.16.2";
+const APP_VERSION = "2026.12.28";
 
 /* ---------- 小工具 ---------- */
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -2143,7 +2143,7 @@ function openInstallGuide() {
       body: `<ol class="install-steps">
           <li>點畫面下方（或右上角）的<b>分享</b>圖示 <b>􀈂</b></li>
           <li>往下捲，選「<b>加入主畫面</b>」</li>
-          <li>右上角按「<b>加入</b>」，桌面就會出現星塵夢汐 🌙</li>
+          <li>右上角按「<b>加入</b>」，桌面就會出現 Stardust 🌙</li>
         </ol>
         <p class="muted small">iOS 只有 Safari 能加到主畫面；用 Chrome 開的話請先切到 Safari。</p>`,
     },
@@ -2152,7 +2152,7 @@ function openInstallGuide() {
       body: `<ol class="install-steps">
           <li>點右上角的 <b>⋮</b></li>
           <li>選「<b>安裝應用程式</b>」或「<b>加到主畫面</b>」</li>
-          <li>確認後桌面就會出現星塵夢汐🌙</li>
+          <li>確認後桌面就會出現 Stardust 🌙</li>
         </ol>`,
     },
     desktop: {

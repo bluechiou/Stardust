@@ -30,7 +30,7 @@ api/account.js        星塵帳號後端（Upstash Redis）
 api/config.js         前端組態
 Moon_altar/           召喚祭壇背景原圖（PNG，來源檔）
 assets/altar/         同一批圖壓成 1280px WebP，App 實際載入的版本
-icons/                App 圖示
+icons/                App 圖示（由 docs/icon-options/b.py 產生；換圖要一起改網址後面的 ?v=，見「換圖示或 App 名稱」）
 ```
 
 召喚祭壇背景每次切進「召喚寶庫」分頁隨機換一張（頁內重繪——加小勝利、封膠囊——沿用同一張）。要新增背景：把原圖放進 `Moon_altar/`，
@@ -133,6 +133,14 @@ commit（2026-07-28 就這樣把已上線的專欄整個滾掉，表現出來是
 要回到最新版：對 main 最新的 deployment 按 **Promote to Production**，或讓 main 產生一個
 新 commit（合併任何 PR 都可以）。要確認線上到底是哪一版，抓 `stardust.bluechiou.com/app.js`
 跟各 commit 的 `app.js` 逐一比對就知道。
+
+## 換圖示或 App 名稱（2026-12-28）
+
+桌面名稱＝**Stardust**（`manifest.webmanifest` 的 `short_name`、`index.html` 的 `apple-mobile-web-app-title`），全名 Stardust DreamTide；「星塵夢汐」只在 App 裡面呈現（Blue 2026-12-28）。
+
+- 圖示重畫：`python3 docs/icon-options/b.py`（要 numpy、Pillow），直接寫進 `icons/`。
+- **圖換了，網址後面的 `?v=日期` 一定要一起換**（`manifest.webmanifest`、`admin.webmanifest`、`index.html`、`admin.html`、`sw.js` 五處同一個值）：Chrome 144 起，圖示網址沒變就當作沒換，已安裝的手機永遠是舊圖（[說明](https://developer.chrome.com/blog/improvements-to-web-app-updates)）。
+- 已安裝的 Android（Chrome）要使用者自己確認才會換名稱和圖示；iPhone 的主畫面圖示要重新加入才會換，而移除主畫面 App 可能連本機紀錄一起清掉，**先備份再移除**。
 
 ## 站內通報怎麼送達
 
