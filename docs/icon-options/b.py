@@ -48,4 +48,14 @@ for q in range(16):
     ss=rng.uniform(.30,.86);A=np.radians(118-ss*190);rr=R*(.96+rng.normal(0,.07+.05*ss));X,Y=cx+rr*np.cos(A),cy+rr*np.sin(A);z=rng.uniform(2.6,5.0)
     splat([X],[Y],[z],[cream/255],[1.3]);splat([X],[Y],[z*4],[lav/255],[.12])
 out=255-(255-img)*np.exp(-light*1.15)
-Image.fromarray(np.clip(out,0,255).astype('uint8')).resize((1024,1024),Image.LANCZOS).save('b.png')
+# 先用浮點縮小、再加極細的抖色才存 8-bit：深色漸層才不會出現一圈圈的色階
+import os
+HERE=os.path.dirname(os.path.abspath(__file__));ICONS=os.path.join(HERE,'..','..','icons');dr=np.random.default_rng(1)
+def save(size,path):
+    ch=[np.asarray(Image.fromarray(out[...,k].astype(np.float32)).resize((size,size),Image.LANCZOS)) for k in range(3)]
+    a=np.stack(ch,-1);a=a+(dr.random((size,size,1))+dr.random((size,size,1))-1)
+    Image.fromarray(np.clip(np.round(a),0,255).astype('uint8')).save(path,optimize=True)
+save(1024,os.path.join(HERE,'b.png'))
+save(512,os.path.join(ICONS,'icon-512.png'))
+save(192,os.path.join(ICONS,'icon-192.png'))
+save(180,os.path.join(ICONS,'apple-touch-icon.png'))
