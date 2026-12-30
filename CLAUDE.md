@@ -39,6 +39,7 @@ api/                              ai-chat（夢汐）· notion-sync · board · 
 
 - Surgical changes only；成功標準先寫再動工。
 - **先探路，再動手（Blue 2026-12-07，Engine `DECISIONS.md` #81）。** Blue 的做法是目標，不是規格：動工前先找更快、更省、更少要 Blue 動手的路（skills、已連線的 MCP、平台 API／CLI、內建功能），找到就用並一句話說明省了什麼；缺權限才一次列清楚要 Blue 按什麼。Blue 說「先探路」＝先交三條路以內的比較再動手。全文：Engine `CLAUDE.md` §14。
+- **文字排版（Blue 的 OCD，2026-12-30）。** Blue 會寫字的欄位都要能自己斷行、有排版工具列（粗體、字級、對齊）；交付前確認存檔、重新整理後，顯示畫面仍一致。全文：Engine `CLAUDE.md` §15。
 - 錯誤回應一律用通用訊息（不外洩 stack）；所有渲染到 HTML 的使用者輸入都要先 escape。
 - 發新版：`app.js` 的 `APP_VERSION` 和 `sw.js` 的 `CACHE` 要**一起**往上加（`README.md`「改版之後」）。
 - Vercel 後台**不要**對舊的 deployment 按 Redeploy，那等於回滾 production（2026-07-28 事故）。
